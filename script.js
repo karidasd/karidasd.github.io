@@ -47,7 +47,35 @@ document.addEventListener("DOMContentLoaded", function() {
     if(textArray.length) setTimeout(type, newTextDelay + 250);
     runTerminalAnimation();
     loadGitHubStats();
+    initProjectFilters();
 });
+
+// Project Category Filter Tabs
+function initProjectFilters() {
+    const filterContainer = document.getElementById("project-filters");
+    const grid = document.getElementById("featured-projects-grid");
+    if (!filterContainer || !grid) return;
+
+    const buttons = filterContainer.querySelectorAll(".filter-btn");
+    const cards = grid.querySelectorAll(".project-card");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            buttons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const filter = btn.getAttribute("data-filter");
+
+            cards.forEach(card => {
+                const cat = card.getAttribute("data-category");
+                if (filter === "all" || cat === filter) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+}
 
 // Smooth Scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -66,13 +94,13 @@ async function runTerminalAnimation() {
     if (!term) return;
 
     const lines = [
-        { text: "python run_orchestrator.py", delay: 900, type: true, prompt: true },
-        { text: "[INFO] Initializing DarkAIs Quant & AI Systems...", delay: 700, type: false, colorClass: "t-blue" },
-        { text: "[INFO] Connecting to Solana RPC & Broker WebSockets...", delay: 600, type: false, colorClass: "t-blue" },
-        { text: "[AGENTS] Spawning Algo Academy, Solana Sniper, Agentic-BI...", delay: 800, type: false, colorClass: "t-yellow" },
-        { text: "[ACADEMY] 12 Interactive Modules & Botakis online...", delay: 350, type: false },
-        { text: "[SNIPER] Jito MEV Bundles & Anti-Rug engine primed...", delay: 350, type: false },
-        { text: "[SUCCESS] All systems operational. Ready.", delay: 500, type: false, colorClass: "t-green" }
+        { text: "python run_orchestrator.py", delay: 850, type: true, prompt: true },
+        { text: "[INFO] Initializing DarkAIs AI, MLOps & Quant Ecosystem...", delay: 650, type: false, colorClass: "t-blue" },
+        { text: "[ML TABLE] 59 Tools, Career Roadmaps & Scaffolder online...", delay: 450, type: false, colorClass: "t-green" },
+        { text: "[ACADEMIES] AI, Data Science & Algo Trading (36 Modules) ready...", delay: 450, type: false, colorClass: "t-yellow" },
+        { text: "[MLOPS] DuckDB, TreeSHAP XAI, Drift Monitor & FastAPI primed...", delay: 400, type: false },
+        { text: "[QUANT] Solana MEV & Pine Script v5 engines active...", delay: 350, type: false },
+        { text: "[SUCCESS] All systems operational. Ready.", delay: 450, type: false, colorClass: "t-green" }
     ];
 
     term.innerHTML = "";
