@@ -135,6 +135,8 @@ async function loadGitHubStats() {
     const starsEl = document.getElementById("github-stars");
     const feedEl = document.getElementById("activity-feed");
 
+    if (!reposEl && !followersEl && !starsEl && !feedEl) return;
+
     const fallbackStats = { repos: "46", followers: "20", stars: "38" };
     const fallbackActivity = [
         { repo: "algo-trading-academy", desc: "Deploy Grand Finale: Solana Sniper, Journal & Confluence", time: "Just now" },
@@ -164,7 +166,7 @@ async function loadGitHubStats() {
             if (pushEvents.length > 0) {
                 pushEvents.forEach(event => {
                     const repoName = event.repo.name.replace("karidasd/", "");
-                    const commitMsg = event.payload.commits[0] ? event.payload.commits[0].message : "Code update";
+                    const commitMsg = event.payload?.commits?.[0]?.message || "Code update";
                     const timeString = formatGitHubTime(event.created_at);
                     activityHtml += `
                         <div class="activity-item">
@@ -177,24 +179,27 @@ async function loadGitHubStats() {
             }
         }
 
-        reposEl.textContent = userData.public_repos || fallbackStats.repos;
-        followersEl.textContent = userData.followers || fallbackStats.followers;
-        starsEl.textContent = totalStars || fallbackStats.stars;
+        if (reposEl) reposEl.textContent = userData.public_repos || fallbackStats.repos;
+        if (followersEl) followersEl.textContent = userData.followers || fallbackStats.followers;
+        if (starsEl) starsEl.textContent = totalStars || fallbackStats.stars;
 
-        if (activityHtml) {
-            feedEl.innerHTML = activityHtml;
-        } else {
-            renderFallbackActivity();
+        if (feedEl) {
+            if (activityHtml) {
+                feedEl.innerHTML = activityHtml;
+            } else {
+                renderFallbackActivity();
+            }
         }
 
     } catch (e) {
-        reposEl.textContent = fallbackStats.repos;
-        followersEl.textContent = fallbackStats.followers;
-        starsEl.textContent = fallbackStats.stars;
-        renderFallbackActivity();
+        if (reposEl) reposEl.textContent = fallbackStats.repos;
+        if (followersEl) followersEl.textContent = fallbackStats.followers;
+        if (starsEl) starsEl.textContent = fallbackStats.stars;
+        if (feedEl) renderFallbackActivity();
     }
 
     function renderFallbackActivity() {
+        if (!feedEl) return;
         feedEl.innerHTML = fallbackActivity.map(act => `
             <div class="activity-item">
                 <span class="repo-tag">${act.repo}</span>
