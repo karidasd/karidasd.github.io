@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DarkAIs 2026 Book Trilogy — Interactive Career Roadmap &amp; Certificate Hub</title>
+  <meta name="description" content="Choose your career track (AI Engineer, Data Analyst, or Quant Trader), study across Dimitris Karydas's 2026 Bilingual Book Trilogy & 17 Colab Notebooks, and earn your DarkAIs Certificate." />
+  <meta property="og:title" content="DarkAIs 2026 Book Trilogy — Interactive Roadmap & Certificate Hub" />
+  <meta property="og:description" content="3 Free Bilingual Books (1,158 pages), 17 Google Colab Notebooks, Interactive Career Tracks & Instant DarkAIs Certificate Generator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://karidasd.github.io/trilogy-roadmap.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050914;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --teal: #14B8A6;
+      --sky: #38BDF8;
+      --emerald: #10B981;
+      --gold: #FBBF24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(20,184,166,0.16), transparent 40%),
+                  radial-gradient(circle at 85% 15%, rgba(56,189,248,0.14), transparent 40%),
+                  radial-gradient(circle at 50% 90%, rgba(16,185,129,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    body.lang-en [data-lang="el"] { display: none !important; }
+    body.lang-el [data-lang="en"] { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding: 14px 20px; border-radius: 16px;
+      background: rgba(15,23,42,0.8); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      margin-bottom: 34px;
+    }
+    .brand { font-weight: 900; font-size: 1.05rem; letter-spacing: 0.04em; color: #5EEAD4; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(30,41,59,0.7); color: var(--text);
+      cursor: pointer; transition: 0.2s;
+    }
+    .pill-btn:hover { border-color: #5EEAD4; color: #5EEAD4; }
+    .lang-toggle { display: inline-flex; background: rgba(2,6,23,0.8); border-radius: 10px; padding: 3px; border: 1px solid var(--border); }
+    .lang-toggle button {
+      border: none; background: transparent; color: var(--muted); font-weight: 800; font-size: 0.8rem;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .lang-toggle button.active { background: var(--teal); color: #041019; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 36px; }
+    .eyebrow {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(20,184,166,0.14); border: 1px solid rgba(94,234,212,0.4);
+      color: #5EEAD4; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 900; line-height: 1.12; margin-bottom: 14px; }
+    .hero h1 span { background: linear-gradient(90deg, #5EEAD4, #38BDF8, #34D399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { max-width: 740px; margin: 0 auto 24px; color: #CBD5E1; font-size: 1.05rem; }
+
+    /* Quick Book Shelf */
+    .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 38px; }
+    .book-mini {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px; transition: 0.2s;
+    }
+    .book-mini:hover { transform: translateY(-3px); border-color: rgba(94,234,212,0.5); }
+    .book-mini h3 { font-size: 1rem; font-weight: 800; }
+    .book-mini p { font-size: 0.84rem; color: var(--muted); }
+    .book-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .mini-a {
+      font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(2,6,23,0.6);
+    }
+    .mini-a:hover { border-color: #5EEAD4; color: #5EEAD4; }
+
+    /* Track Selector */
+    .section-h { font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .track-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px; padding: 22px;
+      cursor: pointer; transition: 0.22s; text-align: left;
+    }
+    .track-card:hover { transform: translateY(-2px); }
+    .track-card.active[data-track="ai"] { border-color: var(--teal); box-shadow: 0 0 28px rgba(20,184,166,0.22); }
+    .track-card.active[data-track="data"] { border-color: var(--sky); box-shadow: 0 0 28px rgba(56,189,248,0.22); }
+    .track-card.active[data-track="quant"] { border-color: var(--emerald); box-shadow: 0 0 28px rgba(16,185,129,0.22); }
+    .track-badge { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; display: inline-block; }
+    .track-card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; }
+    .track-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Progress Panel */
+    .progress-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+    .prog-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .prog-pct { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: #5EEAD4; }
+    .bar-bg { width: 100%; height: 14px; background: rgba(2,6,23,0.85); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #14B8A6, #38BDF8, #10B981); border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 12px; margin-bottom: 42px; }
+    .step-row {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+      display: flex; align-items: flex-start; gap: 14px; transition: 0.2s;
+    }
+    .step-row.done { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.08); }
+    .step-row input[type="checkbox"] {
+      width: 22px; height: 22px; margin-top: 2px; accent-color: #10B981; cursor: pointer; flex-shrink: 0;
+    }
+    .step-main { flex: 1; }
+    .step-title { font-weight: 800; font-size: 0.98rem; margin-bottom: 4px; }
+    .step-row.done .step-title { text-decoration: line-through; color: #94A3B8; }
+    .step-meta { font-size: 0.85rem; color: #CBD5E1; margin-bottom: 8px; }
+    .step-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-link {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 7px;
+      background: rgba(20,184,166,0.14); border: 1px solid rgba(94,234,212,0.35); color: #5EEAD4;
+    }
+    .chip-link.colab { background: rgba(245,158,11,0.14); border-color: rgba(251,191,36,0.4); color: #FCD34D; }
+
+    /* Certificate Generator */
+    .cert-panel {
+      background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(6,18,32,0.95));
+      border: 2px solid rgba(251,191,36,0.45); border-radius: 22px; padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    .cert-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: center; }
+    @media (max-width: 860px) { .cert-grid { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: #CBD5E1; margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 1rem;
+      background: rgba(2,6,23,0.85); border: 1px solid var(--border); color: var(--text);
+      outline: none;
+    }
+    .field input:focus { border-color: var(--gold); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-gold {
+      background: linear-gradient(90deg, #F59E0B, #FBBF24); color: #050914; font-weight: 900;
+      border: none; padding: 12px 20px; border-radius: 11px; cursor: pointer; font-size: 0.92rem;
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-li {
+      background: #0A66C2; color: #FFF; font-weight: 800; border: none;
+      padding: 12px 18px; border-radius: 11px; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-li:hover { filter: brightness(1.1); }
+    .canvas-box { background: #020617; border-radius: 14px; padding: 10px; border: 1px solid rgba(251,191,36,0.3); }
+    canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .note-sm { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body class="lang-en">
+  <div class="container">
+    <nav class="topbar">
+      <a href="https://karidasd.github.io/" class="brand">DARKAIS • TRILOGY HUB</a>
+      <div class="nav-actions">
+        <a href="https://karidasd.github.io/" class="pill-btn">← <span data-lang="en">Portfolio</span><span data-lang="el">Portfolio</span></a>
+        <a href="https://github.com/karidasd" target="_blank" class="pill-btn">⭐ GitHub</a>
+        <div class="lang-toggle">
+          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="btn-el" onclick="setLang('el')">ΕΛ</button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">2026 BILINGUAL BOOK TRILOGY • 1,158 PAGES • 17 COLAB NOTEBOOKS</div>
+      <h1>
+        <span data-lang="en">Interactive Career <span>Roadmap &amp; Certificate</span></span>
+        <span data-lang="el">Διαδραστικό <span>Roadmap &amp; Πιστοποιητικό</span></span>
+      </h1>
+      <p>
+        <span data-lang="en">Choose your target role across Dimitris Karydas's 3 free bilingual handbooks, check off your chapters &amp; Google Colab labs (saved automatically in your browser), and generate your personalized DarkAIs Certificate of Completion.</span>
+        <span data-lang="el">Διάλεξε τον επαγγελματικό σου στόχο μέσα από τα 3 δωρεάν δίγλωσσα βιβλία του Δημήτρη Καρύδα, τσέκαρε κεφάλαια &amp; Google Colab Notebooks (αποθηκεύονται αυτόματα στον browser) και κατέβασε το προσωπικό σου DarkAIs Certificate.</span>
+      </p>
+    </header>
+
+    <!-- Quick Shelf -->
+    <section class="shelf">
+      <div class="book-mini" style="border-top: 3px solid #14B8A6;">
+        <h3 style="color:#5EEAD4;">📘 AI in Practice</h3>
+        <p><span data-lang="en">198p EN / 185p EL • 5 Colab Notebooks • ML, LLMs, RAG, MCP Agents &amp; EU AI Act.</span><span data-lang="el">185 σελ. ΕΛ / 198 σελ. EN • 5 Colab Notebooks • ML, LLMs, RAG, MCP Agents &amp; EU AI Act.</span></p>
+        <div class="book-links">
+          <a class="mini-a" target="_blank" href="https://karidasd.github.io/ai-in-practice-book/">🌐 Site</a>
+          <a class="mini-a" target="_blank" href="https://github.com/karidasd/ai-in-practice-book/raw/main/books/Artificial_Intelligence_in_Practice_Dimitris_Karydas.pdf">⬇ EN PDF</a>
+          <a class="mini-a" target="_blank" href="https://github.com/karidasd/ai-in-practice-book/raw/main/books/Texniti_Noimosyni_AI_stin_Praxi_Dimitris_Karydas.pdf">⬇ ΕΛ PDF</a>
+        </div>
+      </div>
+      <div class="book-mini" style="border-top: 3px solid #38BDF8;">
+        <h3 style="color:#7DD3FC;">📗 Data Analytics in Practice</h3>
+        <p><span data-lang="en">177p EN / 196p EL • 6 Colab Notebooks • SQL/DuckDB, A/B Testing, Python, ARIMA &amp; Power BI.</span><span data-lang="el">196 σελ. ΕΛ / 177 σελ. EN • 6 Colab Notebooks • SQL/DuckDB, A/B Testing, Python, ARIMA &amp; Power BI.</span></p>
+        <div class="book-links">
+          <a class="mini-a" target="_blank" href="https://karidasd.github.io/data-analytics-in-practice-book/">🌐 Site</a>
+          <a class="mini-a" target="_blank" href="https://github.com/karidasd/data-analytics-in-practice-book/raw/main/books/Data_Analytics_in_Practice_Dimitris_Karydas.pdf">⬇ EN PDF</a>
+          <a class="mini-a" target="_blank" href="https://github.com/karidasd/data-analytics-in-practice-book/raw/main/books/Analysi_Dedomenon_Data_Analytics_stin_Praxi_Dimitris_Karydas.pdf">⬇ ΕΛ PDF</a>
+        </div>
+      </div>
+      <div class="book-mini" style="border-top: 3px solid #10B981;">
+        <h3 style="color:#34D399;">📙 Algo &amp; Quant Trading</h3>
+        <p><span data-lang="en">200p EN / 202p EL • 6 Colab Notebooks • Backtesting, Walk-Forward, Kelly, Monte Carlo &amp; Pine v5.</span><span data-lang="el">202 σελ. ΕΛ / 200 σελ. EN • 6 Colab Notebooks • Backtesting, Walk-Forward, Kelly, Monte Carlo &amp; Pine v5.</span></p>
+        <div class="book-links">
+          <a class="mini-a" target="_blank" href="https://karidasd.github.io/algo-trading-in-practice-book/">🌐 Site</a>
+          <a class="mini-a" target="_blank" href="https://github.com/karidasd/algo-trading-in-practice-book/raw/main/books/Algorithmic_Quantitative_Trading_in_Practice_Dimitris_Karydas.pdf">⬇ EN PDF</a>
+          <a class="mini-a" target="_blank" href="https://github.com/karidasd/algo-trading-in-practice-book/raw/main/books/Algorithmiko_Posotiko_Trading_stin_Praxi_Dimitris_Karydas.pdf">⬇ ΕΛ PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Selector -->
+    <h2 class="section-h">
+      <span>1.</span>
+      <span data-lang="en">Select Your Career Track</span>
+      <span data-lang="el">Διάλεξε τη Διαδρομή Καριέρας σου</span>
+    </h2>
+    <section class="tracks">
+      <button class="track-card active" data-track="ai" onclick="selectTrack('ai')">
+        <span class="track-badge" style="color:#5EEAD4;">🤖 TRACK 01 • AI &amp; AGENTS</span>
+        <h3>AI &amp; LLM Agent Engineer</h3>
+        <p><span data-lang="en">Master ML, Deep Learning, Context Engineering, RAG, MCP Agents, EU AI Act &amp; Production AI APIs.</span><span data-lang="el">Κατάκτησε ML, Deep Learning, Context Engineering, RAG, MCP Agents, EU AI Act &amp; Production AI APIs.</span></p>
+      </button>
+      <button class="track-card" data-track="data" onclick="selectTrack('data')">
+        <span class="track-badge" style="color:#7DD3FC;">📊 TRACK 02 • DATA &amp; BI</span>
+        <h3>Senior Data &amp; BI Analyst</h3>
+        <p><span data-lang="en">Master SQL &amp; DuckDB, Statistical Testing, A/B Experiments, ARIMA Forecasting, Power BI (DAX) &amp; ROI.</span><span data-lang="el">Κατάκτησε SQL &amp; DuckDB, Στατιστική, A/B Testing, ARIMA Προβλέψεις, Power BI (DAX) &amp; ROI.</span></p>
+      </button>
+      <button class="track-card" data-track="quant" onclick="selectTrack('quant')">
+        <span class="track-badge" style="color:#34D399;">📈 TRACK 03 • QUANT &amp; ALGO</span>
+        <h3>Algorithmic &amp; Quant Trader</h3>
+        <p><span data-lang="en">Master Leak-Free Backtesting, Walk-Forward, Kelly Sizing, Monte Carlo Prop Risk, Pine v5 &amp; ML/NLP Alpha.</span><span data-lang="el">Κατάκτησε Leak-Free Backtesting, Walk-Forward, Kelly, Monte Carlo, Pine v5 &amp; ML/NLP Alpha.</span></p>
+      </button>
+    </section>
+
+    <!-- Progress -->
+    <section class="progress-wrap">
+      <div class="prog-head">
+        <div>
+          <strong id="track-heading">AI &amp; LLM Agent Engineer — Study Checklist</strong>
+          <div style="font-size:0.84rem; color:var(--muted);" id="prog-sub">0 / 8 milestones completed</div>
+        </div>
+        <div class="prog-pct" id="prog-pct">0%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="bar-fill"></div></div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="checklist" id="checklist"></section>
+
+    <!-- Certificate Generator -->
+    <section class="cert-panel">
+      <h2 class="section-h" style="color:#FBBF24; margin-bottom:18px;">
+        🏆
+        <span data-lang="en">DarkAIs Certificate of Completion Generator</span>
+        <span data-lang="el">Γεννήτρια Πιστοποιητικού Ολοκλήρωσης DarkAIs</span>
+      </h2>
+      <div class="cert-grid">
+        <div>
+          <div class="field">
+            <label for="cert-name">
+              <span data-lang="en">Recipient Full Name (appears on certificate)</span>
+              <span data-lang="el">Ονοματεπώνυμο (εμφανίζεται στο πιστοποιητικό)</span>
+            </label>
+            <input id="cert-name" type="text" placeholder="e.g. Maria Papadopoulou" oninput="drawCertificate()" />
+          </div>
+          <div class="field">
+            <label for="cert-track-display">
+              <span data-lang="en">Selected Specialization Track</span>
+              <span data-lang="el">Επιλεγμένη Ειδίκευση (Track)</span>
+            </label>
+            <input id="cert-track-display" type="text" readonly />
+          </div>
+          <div class="btn-row">
+            <button class="btn-gold" onclick="downloadCert()">⬇ <span data-lang="en">Download High-Res PNG</span><span data-lang="el">Λήψη Πιστοποιητικού (PNG)</span></button>
+            <button class="btn-li" onclick="shareLinkedIn()">in <span data-lang="en">Share on LinkedIn</span><span data-lang="el">Κοινοποίηση στο LinkedIn</span></button>
+          </div>
+          <p class="note-sm" id="cert-status">
+            <span data-lang="en">Tip: Complete milestones above to show your verified completion score on the certificate!</span>
+            <span data-lang="el">Συμβουλή: Τσέκαρε τα milestones παραπάνω ώστε να εμφανίζεται το ποσοστό ολοκλήρωσης στο πιστοποιητικό!</span>
+          </p>
+        </div>
+        <div class="canvas-box">
+          <canvas id="cert-canvas" width="1600" height="1130"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TRACKS = {
+      ai: {
+        titleEn: "AI & LLM Agent Engineer",
+        titleEl: "AI & LLM Agent Engineer",
+        accent: "#14B8A6",
+        steps: [
+          { id: "ai1", en: "Book 1 (Ch. 1–4): AI Foundations, ML & Deep Learning Intuition", el: "Βιβλίο 1 (Κεφ. 1–4): Θεμέλια AI, Machine Learning & Deep Learning", metaEn: "Supervised/Unsupervised ML, Neural Networks & Transformers.", metaEl: "Επιβλεπόμενη/Μη-επιβλεπόμενη Μάθηση, Νευρωνικά & Transformers.", site: "https://karidasd.github.io/ai-in-practice-book/", colab: "https://colab.research.google.com/github/karidasd/ai-in-practice-book/blob/main/notebooks/Ch06_Python_gia_AI.ipynb" },
+          { id: "ai2", en: "Book 1 (Ch. 6–8): Python, NumPy, Pandas, Scikit-Learn & Model Evaluation", el: "Βιβλίο 1 (Κεφ. 6–8): Python, NumPy, Pandas, Scikit-Learn & Αξιολόγηση Μοντέλων", metaEn: "End-to-end feature pipelines, cross-validation & overfitting prevention.", metaEl: "Αγωγοί χαρακτηριστικών, cross-validation & αποφυγή overfitting.", site: "https://karidasd.github.io/ai-in-practice-book/", colab: "https://colab.research.google.com/github/karidasd/ai-in-practice-book/blob/main/notebooks/Ch08_Montela_ML_Aksiologisi.ipynb" },
+          { id: "ai3", en: "Book 1 (Ch. 9–10): LLMs, Prompt & Context Engineering", el: "Βιβλίο 1 (Κεφ. 9–10): LLMs, Prompt & Context Engineering", metaEn: "Structured JSON outputs, system prompts, token economics & reasoning models.", metaEl: "Δομημένο JSON output, system prompts & διαχείριση context window.", site: "https://karidasd.github.io/ai-in-practice-book/" },
+          { id: "ai4", en: "Book 1 (Ch. 12–13): RAG Architectures, AI Agents (MCP) & Production APIs", el: "Βιβλίο 1 (Κεφ. 12–13): Αρχιτεκτονικές RAG, AI Agents (MCP) & Production APIs", metaEn: "Vector search, tool-calling loops, Model Context Protocol & chatbot APIs.", metaEl: "Vector databases, tool-calling agents, MCP & σύνδεση AI APIs.", site: "https://karidasd.github.io/ai-in-practice-book/", colab: "https://colab.research.google.com/github/karidasd/ai-in-practice-book/blob/main/notebooks/Ch13_AI_APIs_kai_Chatbot.ipynb" },
+          { id: "ai5", en: "Book 1 (Ch. 14): Build All 3 End-to-End AI Capstone Projects", el: "Βιβλίο 1 (Κεφ. 14): Υλοποίηση των 3 Ολοκληρωμένων AI Projects", metaEn: "Hands-on production prototypes in Google Colab.", metaEl: "Πρακτικά projects παραγωγής σε Google Colab.", colab: "https://colab.research.google.com/github/karidasd/ai-in-practice-book/blob/main/notebooks/Ch14_Praktika_Projects.ipynb" },
+          { id: "ai6", en: "Book 1 (Ch. 15): AI Security, OWASP LLM, GDPR & EU AI Act Compliance", el: "Βιβλίο 1 (Κεφ. 15): Ασφάλεια AI, OWASP LLM, GDPR & EU AI Act", metaEn: "Prompt injection defenses, governance & EU regulatory tiers.", metaEl: "Άμυνα σε prompt injection, διακυβέρνηση & ευρωπαϊκή συμμόρφωση.", site: "https://github.com/karidasd/artex-security-lab" },
+          { id: "ai7", en: "Cross-Book Bridge (Book 2 Ch. 14 & Book 3 Ch. 13): AI Analytics & NLP Sentiment", el: "Γέφυρα Τριλογίας (Βιβλίο 2 Κεφ. 14 & Βιβλίο 3 Κεφ. 13): AI Analytics & NLP Sentiment", metaEn: "Apply LLMs to SQL analytics and real-time financial news scoring.", metaEl: "Εφαρμογή LLMs σε SQL analytics και ανάλυση οικονομικών ειδήσεων.", colab: "https://colab.research.google.com/github/karidasd/algo-trading-in-practice-book/blob/main/notebooks/05_ML_TripleBarrier_NLP_and_RiskGuardian.ipynb" },
+          { id: "ai8", en: "Final Assessment: Pass the Book 1 Interactive Quiz (≥ 8/10)", el: "Τελική Αξιολόγηση: Ολοκλήρωση του Διαδραστικού Quiz Βιβλίου 1 (≥ 8/10)", metaEn: "Verify mastery with the 10-question online quiz.", metaEl: "Επιβεβαίωσε τις γνώσεις σου στο διαδραστικό quiz των 10 ερωτήσεων.", site: "https://karidasd.github.io/ai-in-practice-book/#quiz" }
+        ]
+      },
+      data: {
+        titleEn: "Senior Data & BI Analyst",
+        titleEl: "Senior Data & BI Analyst",
+        accent: "#38BDF8",
+        steps: [
+          { id: "da1", en: "Book 2 (Ch. 1–2): Analytics Lifecycle, Data Quality & Cleaning Pipelines", el: "Βιβλίο 2 (Κεφ. 1–2): Κύκλος Ζωής Δεδομένων, Ποιότητα & Καθαρισμός", metaEn: "Handling missingness (MNAR/MAR), outliers & automated validation.", metaEl: "Διαχείριση ελλιπών τιμών, ακραίων τιμών (outliers) & αυτοματοποιημένοι έλεγχοι.", colab: "https://colab.research.google.com/github/karidasd/data-analytics-in-practice-book/blob/main/notebooks/01_Data_Cleaning_and_SQL_DuckDB.ipynb" },
+          { id: "da2", en: "Book 2 (Ch. 3): Modern Analytical SQL, Window Functions & DuckDB", el: "Βιβλίο 2 (Κεφ. 3): Σύγχρονη Αναλυτική SQL, Window Functions & DuckDB", metaEn: "Star Schema, CTEs, Parquet conversion & avoiding LEFT JOIN traps.", metaEl: "Star Schema, CTEs, μετατροπή Parquet & αποφυγή παγίδων LEFT JOIN.", colab: "https://colab.research.google.com/github/karidasd/data-analytics-in-practice-book/blob/main/notebooks/01_Data_Cleaning_and_SQL_DuckDB.ipynb" },
+          { id: "da3", en: "Book 2 (Ch. 4–5): Inferential Statistics, Hypothesis Testing & A/B Experiments", el: "Βιβλίο 2 (Κεφ. 4–5): Επαγωγική Στατιστική, Έλεγχοι Υποθέσεων & A/B Testing", metaEn: "p-values, statistical power, confidence intervals & avoiding peeking bias.", metaEl: "p-values, στατιστική ισχύς, διαστήματα εμπιστοσύνης & αποφυγή σφαλμάτων.", colab: "https://colab.research.google.com/github/karidasd/data-analytics-in-practice-book/blob/main/notebooks/02_Statistics_and_AB_Testing.ipynb" },
+          { id: "da4", en: "Book 2 (Ch. 6–8): Python EDA, Visualization & Regression Modeling", el: "Βιβλίο 2 (Κεφ. 6–8): Python EDA, Οπτικοποίηση & Μοντέλα Παλινδρόμησης", metaEn: "Pandas/Seaborn diagnostics, OLS, collinearity & feature impact.", metaEl: "Διαγνωστικά Pandas/Seaborn, OLS & ερμηνεία συντελεστών.", colab: "https://colab.research.google.com/github/karidasd/data-analytics-in-practice-book/blob/main/notebooks/03_EDA_Visualization_and_Regression.ipynb" },
+          { id: "da5", en: "Book 2 (Ch. 9–10): Machine Learning for Analysts & ARIMA Time Series", el: "Βιβλίο 2 (Κεφ. 9–10): Machine Learning για Αναλυτές & Χρονοσειρές ARIMA", metaEn: "Churn prediction, seasonality decomposition & demand forecasting.", metaEl: "Πρόβλεψη churn, εποχικότητα & πρόβλεψη ζήτησης.", colab: "https://colab.research.google.com/github/karidasd/data-analytics-in-practice-book/blob/main/notebooks/04_Machine_Learning_and_Time_Series.ipynb" },
+          { id: "da6", en: "Book 2 (Ch. 11–13): Power BI (DAX), Executive Dashboards & Storytelling", el: "Βιβλίο 2 (Κεφ. 11–13): Power BI (DAX), Executive Dashboards & Storytelling", metaEn: "Time intelligence DAX, KPI design & boardroom decision narratives.", metaEl: "Time intelligence DAX, σχεδιασμός KPIs & παρουσίαση στη διοίκηση.", site: "https://karidasd.github.io/data-analytics-in-practice-book/" },
+          { id: "da7", en: "Book 2 (Ch. 14–15): ROI Optimization, AI Analytics & 3 Business Capstones", el: "Βιβλίο 2 (Κεφ. 14–15): Βελτιστοποίηση ROI, AI Analytics & 3 Business Projects", metaEn: "End-to-end commercial analytics projects in Google Colab.", metaEl: "Ολοκληρωμένα επιχειρηματικά projects σε Google Colab.", colab: "https://colab.research.google.com/github/karidasd/data-analytics-in-practice-book/blob/main/notebooks/06_End_to_End_Business_Projects.ipynb" },
+          { id: "da8", en: "Final Assessment: Pass the Book 2 Interactive Quiz (≥ 8/10)", el: "Τελική Αξιολόγηση: Ολοκλήρωση του Διαδραστικού Quiz Βιβλίου 2 (≥ 8/10)", metaEn: "Verify mastery with the 10-question Data Analytics quiz.", metaEl: "Επιβεβαίωσε τις γνώσεις σου στο διαδραστικό quiz των 10 ερωτήσεων.", site: "https://karidasd.github.io/data-analytics-in-practice-book/#quiz" }
+        ]
+      },
+      quant: {
+        titleEn: "Algorithmic & Quant Trader",
+        titleEl: "Algorithmic & Quant Trader",
+        accent: "#10B981",
+        steps: [
+          { id: "qt1", en: "Book 3 (Ch. 1–4): Finance Theory, Market Microstructure & Quant Indicators", el: "Βιβλίο 3 (Κεφ. 1–4): Θεωρία Χρηματοοικονομικών, Microstructure & Δείκτες", metaEn: "Behavioural biases, order books, VWAP & volatility regime filters.", metaEl: "Συμπεριφορικά σφάλματα, order books, VWAP & φίλτρα μεταβλητότητας.", colab: "https://colab.research.google.com/github/karidasd/algo-trading-in-practice-book/blob/main/notebooks/01_Finance_Microstructure_and_Indicators.ipynb" },
+          { id: "qt2", en: "Book 3 (Ch. 5–6): Systematic Strategies & Leak-Free Python Backtesting", el: "Βιβλίο 3 (Κεφ. 5–6): Συστηματικές Στρατηγικές & Leak-Free Backtesting σε Python", metaEn: "TSMOM, Mean Reversion, Cointegrated Pairs & realistic 10 bps friction.", metaEl: "TSMOM, Mean Reversion, Pairs Trading & ρεαλιστικό κόστος συναλλαγών.", colab: "https://colab.research.google.com/github/karidasd/algo-trading-in-practice-book/blob/main/notebooks/02_Strategies_and_LeakFree_Backtesting.ipynb" },
+          { id: "qt3", en: "Book 3 (Ch. 7–8): Walk-Forward Validation, Volatility Targeting & Kelly Criterion", el: "Βιβλίο 3 (Κεφ. 7–8): Walk-Forward Validation, Volatility Targeting & Κριτήριο Kelly", metaEn: "Deflated Sharpe Ratio, Purged K-Fold & Fractional Kelly sizing.", metaEl: "Deflated Sharpe Ratio, Purged K-Fold & διαχείριση μεγέθους θέσης.", colab: "https://colab.research.google.com/github/karidasd/algo-trading-in-practice-book/blob/main/notebooks/03_Validation_WalkForward_and_Kelly.ipynb" },
+          { id: "qt4", en: "Book 3 (Ch. 9–10): 1,000-Path Monte Carlo, Prop-Firm Risk & Fund Due Diligence", el: "Βιβλίο 3 (Κεφ. 9–10): Monte Carlo 1.000 Διαδρομών, Prop-Firm Risk & Hedge Funds", metaEn: "VaR/CVaR, drawdown survival odds & 2/20 fee-drag diagnostics.", metaEl: "VaR/CVaR, πιθανότητα επιβίωσης Prop-Firm & αξιολόγηση Hedge Funds.", colab: "https://colab.research.google.com/github/karidasd/algo-trading-in-practice-book/blob/main/notebooks/04_Monte_Carlo_and_Fund_Due_Diligence.ipynb" },
+          { id: "qt5", en: "Book 3 (Ch. 11): TradingView & Pine Script v5 Institutional Strategies", el: "Βιβλίο 3 (Κεφ. 11): TradingView & Pine Script v5 Στρατηγικές", metaEn: "Non-repainting alerts, webhook execution & DarkAIs Algo Academy.", metaEl: "Non-repainting alerts, webhooks & DarkAIs Algo Trading Academy.", site: "https://karidasd.github.io/algo-trading-academy/" },
+          { id: "qt6", en: "Book 3 (Ch. 12–14): ML Triple-Barrier, LLM/NLP Sentiment & Live Risk Guardians", el: "Βιβλίο 3 (Κεφ. 12–14): ML Triple-Barrier, LLM/NLP Sentiment & Live Risk Guardians", metaEn: "Meta-labeling, XAUUSD macro sentiment & automated circuit breakers.", metaEl: "Meta-labeling, ανάλυση sentiment Χρυσού & kill-switches παραγωγής.", colab: "https://colab.research.google.com/github/karidasd/algo-trading-in-practice-book/blob/main/notebooks/05_ML_TripleBarrier_NLP_and_RiskGuardian.ipynb" },
+          { id: "qt7", en: "Book 3 (Ch. 15): Build All 3 End-to-End Quant Capstone Projects", el: "Βιβλίο 3 (Κεφ. 15): Υλοποίηση των 3 Ολοκληρωμένων Quant Projects", metaEn: "TSMOM+WFA, StatArb+Monte Carlo & ML Meta-Filter+Kill-Switch.", metaEl: "TSMOM+WFA, StatArb+Monte Carlo & ML Meta-Filter+Kill-Switch.", colab: "https://colab.research.google.com/github/karidasd/algo-trading-in-practice-book/blob/main/notebooks/06_End_to_End_Quant_Projects.ipynb" },
+          { id: "qt8", en: "Final Assessment: Pass the Book 3 Interactive Quant Quiz (≥ 8/10)", el: "Τελική Αξιολόγηση: Ολοκλήρωση του Διαδραστικού Quant Quiz Βιβλίου 3 (≥ 8/10)", metaEn: "Verify quantitative mastery with the 10-question online quiz.", metaEl: "Επιβεβαίωσε τις ποσοτικές γνώσεις σου στο quiz των 10 ερωτήσεων.", site: "https://karidasd.github.io/algo-trading-in-practice-book/#quiz" }
+        ]
+      }
+    };
+
+    let currentLang = "en";
+    let currentTrack = "ai";
+    const STORAGE_KEY = "darkais_trilogy_progress_v1";
+
+    function loadProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveProgress(obj) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.body.className = "lang-" + lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-el").classList.toggle("active", lang === "el");
+      renderChecklist();
+      drawCertificate();
+    }
+
+    function selectTrack(track) {
+      currentTrack = track;
+      document.querySelectorAll(".track-card").forEach(c => {
+        c.classList.toggle("active", c.dataset.track === track);
+      });
+      renderChecklist();
+      drawCertificate();
+    }
+
+    function toggleStep(stepId, checked) {
+      const prog = loadProgress();
+      prog[stepId] = checked;
+      saveProgress(prog);
+      renderChecklist();
+      drawCertificate();
+    }
+
+    function getTrackStats() {
+      const t = TRACKS[currentTrack];
+      const prog = loadProgress();
+      const done = t.steps.filter(s => !!prog[s.id]).length;
+      const total = t.steps.length;
+      const pct = Math.round((done / total) * 100);
+      return { done, total, pct };
+    }
+
+    function renderChecklist() {
+      const t = TRACKS[currentTrack];
+      const prog = loadProgress();
+      const { done, total, pct } = getTrackStats();
+      document.getElementById("track-heading").textContent =
+        (currentLang === "en" ? t.titleEn + " — Study Checklist" : t.titleEl + " — Λίστα Μελέτης");
+      document.getElementById("prog-sub").textContent =
+        currentLang === "en" ? `${done} / ${total} milestones completed` : `${done} / ${total} ορόσημα ολοκληρώθηκαν`;
+      document.getElementById("prog-pct").textContent = pct + "%";
+      document.getElementById("bar-fill").style.width = pct + "%";
+      document.getElementById("cert-track-display").value = t.titleEn;
+
+      const wrap = document.getElementById("checklist");
+      wrap.innerHTML = "";
+      t.steps.forEach((s, i) => {
+        const isDone = !!prog[s.id];
+        const row = document.createElement("div");
+        row.className = "step-row" + (isDone ? " done" : "");
+        const links = [];
+        if (s.site) links.push(`<a class="chip-link" target="_blank" href="${s.site}">🌐 ${currentLang === "en" ? "Open Resource" : "Άνοιγμα Πόρου"}</a>`);
+        if (s.colab) links.push(`<a class="chip-link colab" target="_blank" href="${s.colab}">⚡ Open in Google Colab</a>`);
+        row.innerHTML = `
+          <input type="checkbox" ${isDone ? "checked" : ""} aria-label="step-${i+1}" onchange="toggleStep('${s.id}', this.checked)" />
+          <div class="step-main">
+            <div class="step-title">${i + 1}. ${currentLang === "en" ? s.en : s.el}</div>
+            <div class="step-meta">${currentLang === "en" ? s.metaEn : s.metaEl}</div>
+            <div class="step-links">${links.join("")}</div>
+          </div>`;
+        wrap.appendChild(row);
+      });
+    }
+
+    function hashCode(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h).toString(16).toUpperCase().slice(0, 6).padStart(6, "0");
+    }
+
+    function drawCertificate() {
+      const canvas = document.getElementById("cert-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const t = TRACKS[currentTrack];
+      const { done, total, pct } = getTrackStats();
+      const rawName = (document.getElementById("cert-name").value || "").trim();
+      const name = rawName || (currentLang === "en" ? "Your Full Name" : "Το Ονοματεπώνυμό σας");
+      const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      const certId = "DK-2026-" + currentTrack.toUpperCase() + "-" + hashCode(name + currentTrack);
+
+      // Background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#050A16");
+      bg.addColorStop(0.5, "#0B162C");
+      bg.addColorStop(1, "#060D1C");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle glow
+      const glow = ctx.createRadialGradient(W * 0.82, H * 0.18, 20, W * 0.82, H * 0.18, 520);
+      glow.addColorStop(0, "rgba(20, 184, 166, 0.22)");
+      glow.addColorStop(1, "rgba(20, 184, 166, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Double ornamental frame
+      ctx.strokeStyle = "#FBBF24";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+      ctx.strokeStyle = "rgba(94, 234, 212, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(62, 62, W - 124, H - 124);
+
+      // Corner accents
+      const corners = [[42,42,1,1],[W-42,42,-1,1],[42,H-42,1,-1],[W-42,H-42,-1,-1]];
+      ctx.fillStyle = "#FBBF24";
+      corners.forEach(([x,y,dx,dy]) => {
+        ctx.fillRect(x, y, dx * 48, dy * 6);
+        ctx.fillRect(x, y, dx * 6, dy * 48);
+      });
+
+      // Header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5EEAD4";
+      ctx.font = "800 24px Inter, sans-serif";
+      ctx.fillText("DARKAIS  •  2026 BILINGUAL BOOK TRILOGY & OPEN ACADEMY", W / 2, 150);
+
+      ctx.fillStyle = "#FBBF24";
+      ctx.font = "900 66px Inter, sans-serif";
+      ctx.fillText("CERTIFICATE OF COMPLETION", W / 2, 245);
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "600 26px Inter, sans-serif";
+      ctx.fillText("THIS IS PROUDLY PRESENTED TO", W / 2, 330);
+
+      // Recipient Name
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 72px Inter, sans-serif";
+      ctx.fillText(name, W / 2, 435);
+
+      // Divider under name
+      const lineGrad = ctx.createLinearGradient(W/2 - 340, 0, W/2 + 340, 0);
+      lineGrad.addColorStop(0, "transparent");
+      lineGrad.addColorStop(0.5, "#FBBF24");
+      lineGrad.addColorStop(1, "transparent");
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(W/2 - 340, 466, 680, 3);
+
+      // Description
+      ctx.fillStyle = "#CBD5E1";
+      ctx.font = "500 28px Inter, sans-serif";
+      ctx.fillText("for successfully completing the self-paced curriculum & Google Colab labs in", W / 2, 535);
+
+      // Track pill
+      ctx.fillStyle = "rgba(20, 184, 166, 0.16)";
+      ctx.strokeStyle = t.accent;
+      ctx.lineWidth = 3;
+      const bw = 760, bh = 84, bx = (W - bw) / 2, by = 572;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 38px Inter, sans-serif";
+      ctx.fillText(t.titleEn.toUpperCase(), W / 2, by + 55);
+
+      // Progress stats
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "600 24px 'JetBrains Mono', monospace";
+      ctx.fillText(`TRACK PROGRESS: ${done}/${total} MILESTONES (${pct}%)   •   BILINGUAL TRILOGY SERIES (EN & EL)`, W / 2, 725);
+
+      // Bottom Signature & Verification
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#5EEAD4";
+      ctx.font = "italic 700 40px Georgia, serif";
+      ctx.fillText("Dimitris Karydas", 145, 925);
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(145, 945, 340, 2);
+      ctx.fillStyle = "#E2E8F0";
+      ctx.font = "700 22px Inter, sans-serif";
+      ctx.fillText("Dimitris Karydas (DarkAIs)", 145, 980);
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "500 19px Inter, sans-serif";
+      ctx.fillText("Author, AI Educator & Quant Developer", 145, 1010);
+
+      // Gold Seal center
+      ctx.beginPath();
+      ctx.arc(W / 2, 945, 68, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#FBBF24";
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#FBBF24";
+      ctx.font = "900 30px Inter, sans-serif";
+      ctx.fillText("DK", W / 2, 943);
+      ctx.font = "700 15px 'JetBrains Mono', monospace";
+      ctx.fillText("2026 SERIES", W / 2, 972);
+
+      // Right Metadata
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#E2E8F0";
+      ctx.font = "700 22px 'JetBrains Mono', monospace";
+      ctx.fillText("ID: " + certId, W - 145, 925);
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "600 21px Inter, sans-serif";
+      ctx.fillText("Issued: " + dateStr, W - 145, 962);
+      ctx.fillStyle = "#5EEAD4";
+      ctx.font = "600 19px 'JetBrains Mono', monospace";
+      ctx.fillText("karidasd.github.io/trilogy-roadmap.html", W - 145, 1002);
+    }
+
+    function downloadCert() {
+      drawCertificate();
+      const canvas = document.getElementById("cert-canvas");
+      const a = document.createElement("a");
+      const safeName = ((document.getElementById("cert-name").value || "DarkAIs").trim().replace(/[^A-Za-z0-9_-]+/g, "_"));
+      a.download = `DarkAIs_Certificate_${currentTrack}_${safeName}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    }
+
+    function shareLinkedIn() {
+      const t = TRACKS[currentTrack];
+      const url = encodeURIComponent("https://karidasd.github.io/trilogy-roadmap.html");
+      const text = encodeURIComponent(
+        `I just completed the ${t.titleEn} Track from the 2026 Bilingual Book Trilogy (AI, Data Analytics & Quant Trading) by Dimitris Karydas (DarkAIs)! 🚀\n\nExplore the free books, 17 Google Colab Notebooks & Roadmap Hub here:`
+      );
+      window.open(`https://www.linkedin.com/feed/?shareActive=true&mini=true&text=${text}%20${url}`, "_blank");
+    }
+
+    renderChecklist();
+    drawCertificate();
+  </script>
+</body>
+</html>
