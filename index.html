@@ -29,6 +29,50 @@
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- Structured Data (SEO Rich Snippets: Person + 2026 Book Trilogy) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "name": "Dimitris Karydas",
+          "alternateName": "DarkAIs",
+          "url": "https://karidasd.github.io/",
+          "sameAs": [
+            "https://github.com/karidasd",
+            "https://www.linkedin.com/in/dimitris-karydas-04638362/"
+          ],
+          "jobTitle": "AI Educator, Author & Quantitative Developer",
+          "address": { "@type": "PostalAddress", "addressLocality": "Athens", "addressCountry": "GR" }
+        },
+        {
+          "@type": "Book",
+          "name": "Artificial Intelligence (AI) in Practice",
+          "author": { "@type": "Person", "name": "Dimitris Karydas" },
+          "inLanguage": ["en", "el"],
+          "url": "https://karidasd.github.io/ai-in-practice-book/",
+          "datePublished": "2026"
+        },
+        {
+          "@type": "Book",
+          "name": "Data Analytics in Practice",
+          "author": { "@type": "Person", "name": "Dimitris Karydas" },
+          "inLanguage": ["en", "el"],
+          "url": "https://karidasd.github.io/data-analytics-in-practice-book/",
+          "datePublished": "2026"
+        },
+        {
+          "@type": "Book",
+          "name": "Algorithmic & Quantitative Trading in Practice",
+          "author": { "@type": "Person", "name": "Dimitris Karydas" },
+          "inLanguage": ["en", "el"],
+          "url": "https://karidasd.github.io/algo-trading-in-practice-book/",
+          "datePublished": "2026"
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
     <!-- Background Animated Particles / Gradients -->
@@ -39,15 +83,14 @@
     <header>
         <nav>
             <div class="logo">DK<span class="dot">.</span></div>
-            <ul class="nav-links">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#books" style="color:#14B8A6; font-weight:700;"><i class="fas fa-book-open"></i> Books</a></li>
+                <li><a href="trilogy-roadmap.html" style="color:#38BDF8; font-weight:700;"><i class="fas fa-route"></i> Roadmap</a></li>
                 <li><a href="#academies" style="color:#00F0FF; font-weight:600;"><i class="fas fa-graduation-cap"></i> Academies</a></li>
-                <li><a href="https://karidasd.github.io/periodic-table-of-ml/" target="_blank" style="color:#10B981; font-weight:700;"><i class="fas fa-flask"></i> ML Table</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="https://karidasd.github.io/quant-tarot/" target="_blank" style="color:#FFB800; font-weight:700;"><i class="fas fa-eye"></i> Quant Tarot</a></li>
-                <li><a href="https://karidasd.github.io/darkais-web-radio/" target="_blank" style="color:#39FF14; font-weight:700;"><i class="fas fa-broadcast-tower"></i> Live Radio</a></li>
-                <li><a href="https://github.com/karidasd" target="_blank" style="color:#FFB800; font-weight:600;"><i class="fas fa-star"></i> GitHub</a></li>
+                <li><a href="https://github.com/karidasd" target="_blank" style="color:#FFB800; font-weight:600;"><i class="fab fa-github"></i> GitHub</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -89,6 +132,28 @@
                         <span class="t-green">visitor@darkais:~$</span> <span class="blink-cursor">_</span>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- LIVE IMPACT STATS STRIP -->
+        <section class="impact-strip-section">
+            <div class="impact-strip glass-card">
+                <a href="#books" class="impact-item">
+                    <span class="impact-num" style="color:#5EEAD4;">1,158</span>
+                    <span class="impact-label">Bilingual Book Pages (3 Vols)</span>
+                </a>
+                <a href="trilogy-roadmap.html" class="impact-item">
+                    <span class="impact-num" style="color:#38BDF8;">17</span>
+                    <span class="impact-label">Google Colab Notebooks</span>
+                </a>
+                <a href="#academies" class="impact-item">
+                    <span class="impact-num" style="color:#34D399;">36</span>
+                    <span class="impact-label">Live Academy Modules</span>
+                </a>
+                <a href="https://github.com/karidasd?tab=repositories" target="_blank" class="impact-item">
+                    <span class="impact-num" style="color:#FFB800;"><span id="github-repos">77</span>+</span>
+                    <span class="impact-label">Open-Source GitHub Repos</span>
+                </a>
             </div>
         </section>
 
@@ -189,7 +254,7 @@
                             <img src="https://raw.githubusercontent.com/karidasd/data-analytics-in-practice-book/main/docs/social-preview.png" alt="Data Analytics in Practice — Dimitris Karydas" style="width:100%; border-radius:8px; border:1px solid rgba(56,189,248,0.3); display:block;">
                         </a>
                         <h3 class="project-title" style="color:#7DD3FC;"><a href="https://karidasd.github.io/data-analytics-in-practice-book/" target="_blank">Data Analytics in Practice</a></h3>
-                        <p class="project-desc">Complete Bilingual Data Analytics Handbook (EN 180p / ΕΛ 198p): 16 chapters &amp; 4 appendices covering SQL &amp; DuckDB, Statistics, A/B Testing, Python, ARIMA, Power BI (DAX), ROI Optimization, AI Analytics &amp; 6 Colab Notebooks.</p>
+                        <p class="project-desc">Complete Bilingual Data Analytics Handbook (EN 177p / ΕΛ 196p): 16 chapters &amp; 4 appendices covering SQL &amp; DuckDB, Statistics, A/B Testing, Python, ARIMA, Power BI (DAX), ROI Optimization, AI Analytics &amp; 6 Colab Notebooks.</p>
                         <ul class="project-tech-list">
                             <li>EN &amp; ΕΛ PDF</li>
                             <li>SQL &amp; DuckDB</li>
@@ -218,7 +283,7 @@
                             <img src="https://raw.githubusercontent.com/karidasd/algo-trading-in-practice-book/main/docs/social-preview.png" alt="Algorithmic &amp; Quantitative Trading in Practice — Dimitris Karydas" style="width:100%; border-radius:8px; border:1px solid rgba(16,185,129,0.35); display:block;">
                         </a>
                         <h3 class="project-title" style="color:#34D399;"><a href="https://karidasd.github.io/algo-trading-in-practice-book/" target="_blank">Algorithmic &amp; Quantitative Trading in Practice</a></h3>
-                        <p class="project-desc">Complete Bilingual Quant Trading Handbook (EN 200p / ΕΛ 204p): 16 chapters &amp; 4 appendices covering Financial Theory, Leak-Free Python Backtesting, Walk-Forward, Kelly &amp; Monte Carlo, Pine Script v5, ML/LLM Alpha &amp; 6 Colab Notebooks.</p>
+                        <p class="project-desc">Complete Bilingual Quant Trading Handbook (EN 200p / ΕΛ 202p): 16 chapters &amp; 4 appendices covering Financial Theory, Leak-Free Python Backtesting, Walk-Forward, Kelly &amp; Monte Carlo, Pine Script v5, ML/LLM Alpha &amp; 6 Colab Notebooks.</p>
                         <ul class="project-tech-list">
                             <li>EN &amp; ΕΛ PDF</li>
                             <li>Python &amp; Pine v5</li>
@@ -413,6 +478,66 @@
                     </div>
                 </div>
                 
+                <!-- Project: Gold Bloomberg Terminal -->
+                <div class="project-card" data-category="quant" style="border-color: rgba(251, 191, 36, 0.55);">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <i class="fas fa-coins folder-icon" style="color:#FBBF24;"></i>
+                            <div class="project-links">
+                                <a href="https://github.com/karidasd/gold-bloomberg-terminal" target="_blank" class="star-cta-btn" style="border-color:#FBBF24; color:#FBBF24;"><i class="fas fa-star"></i> Star Repo</a>
+                            </div>
+                        </div>
+                        <h3 class="project-title" style="color:#FBBF24;"><a href="https://github.com/karidasd/gold-bloomberg-terminal" target="_blank">gold-bloomberg-terminal</a></h3>
+                        <p class="project-desc">Open-source Bloomberg-style trading terminal for Gold (XAUUSD) with Volume Profile (POC), DXY/US10Y macro correlations, CFTC COT reports &amp; Auto Risk Guardian.</p>
+                        <ul class="project-tech-list">
+                            <li>XAUUSD</li>
+                            <li>Macro Quant</li>
+                            <li>Volume Profile</li>
+                            <li>Python</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project: Greek Stocks AI -->
+                <div class="project-card" data-category="quant" style="border-color: rgba(56, 189, 248, 0.55);">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <i class="fas fa-chart-line folder-icon" style="color:#38BDF8;"></i>
+                            <div class="project-links">
+                                <a href="https://github.com/karidasd/greek-stocks-ai" target="_blank" class="star-cta-btn" style="border-color:#38BDF8; color:#38BDF8;"><i class="fas fa-star"></i> Star Repo</a>
+                            </div>
+                        </div>
+                        <h3 class="project-title" style="color:#7DD3FC;"><a href="https://github.com/karidasd/greek-stocks-ai" target="_blank">greek-stocks-ai</a></h3>
+                        <p class="project-desc">Serverless AI Dashboard for the Athens Stock Exchange (ATHEX) combining quantitative technical analysis, NLP financial news sentiment &amp; Fear/Greed indicators.</p>
+                        <ul class="project-tech-list">
+                            <li>ATHEX</li>
+                            <li>NLP Sentiment</li>
+                            <li>Python</li>
+                            <li>GitHub Actions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project: Forex Institutional Scalper -->
+                <div class="project-card" data-category="quant" style="border-color: rgba(16, 185, 129, 0.55);">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <i class="fas fa-landmark folder-icon" style="color:#10B981;"></i>
+                            <div class="project-links">
+                                <a href="https://github.com/karidasd/forex-institutional-scalper" target="_blank" class="star-cta-btn" style="border-color:#10B981; color:#10B981;"><i class="fas fa-star"></i> Star Repo</a>
+                            </div>
+                        </div>
+                        <h3 class="project-title" style="color:#34D399;"><a href="https://github.com/karidasd/forex-institutional-scalper" target="_blank">forex-institutional-scalper</a></h3>
+                        <p class="project-desc">Institutional Forex execution engine integrating Smart Money Concepts (SMC), Liquidity Sweeps, Session VWAP &amp; Triple Higher-Timeframe alignment.</p>
+                        <ul class="project-tech-list">
+                            <li>Forex SMC</li>
+                            <li>Session VWAP</li>
+                            <li>Risk Guardian</li>
+                            <li>Quant</li>
+                        </ul>
+                    </div>
+                </div>
+
                 <!-- Project: Solana Sniper Bot -->
                 <div class="project-card" data-category="quant" style="border-color: rgba(168, 85, 247, 0.45);">
                     <div class="project-content">
@@ -521,7 +646,7 @@
         <section class="section" style="padding-top:0;">
             <div class="glass-card" style="text-align:center; padding: 35px 20px; border-color: rgba(255, 184, 0, 0.4); background: radial-gradient(circle at 50% 50%, rgba(255, 184, 0, 0.08) 0%, rgba(18, 23, 34, 0.95) 100%);">
                 <h3 style="font-size: 22px; color: #FFB800; margin-bottom: 10px;"><i class="fas fa-star"></i> Support Open-Source Research</h3>
-                <p style="color: #94A3B8; max-width: 650px; margin: 0 auto 20px; font-size: 15px;">If you find the AI Academy, Data Science Academy, or Algo Trading Academy valuable, leaving a <strong>Star ⭐ on GitHub</strong> helps support future open developments!</p>
+                <p style="color: #94A3B8; max-width: 680px; margin: 0 auto 20px; font-size: 15px;">If you find the <strong>2026 Bilingual Book Trilogy</strong>, the Interactive Trilogy Roadmap, or the 3 DarkAIs Academies valuable, leaving a <strong>Star ⭐ on GitHub</strong> helps support open-source education &amp; research!</p>
                 <a href="https://github.com/karidasd?tab=repositories" target="_blank" class="btn btn-primary" style="background:#FFB800; color:#05070A; font-weight:bold; box-shadow:0 0 20px rgba(255,184,0,0.3);"><i class="fab fa-github"></i> Star All Repositories on GitHub</a>
             </div>
         </section>
@@ -549,6 +674,7 @@
         <p>Designed & Built by <a href="https://github.com/karidasd" target="_blank" style="color:#00F0FF;">Karydas Dimitris</a> • DarkAIs Systems</p>
     </footer>
 
+    <button id="back-to-top" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
     <script src="script.js"></script>
 </body>
 </html>

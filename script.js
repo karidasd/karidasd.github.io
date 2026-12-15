@@ -48,7 +48,26 @@ document.addEventListener("DOMContentLoaded", function() {
     runTerminalAnimation();
     loadGitHubStats();
     initProjectFilters();
+    initMobileMenu();
+    initBackToTop();
 });
+
+function initMobileMenu() {
+    const btn = document.getElementById("mobile-menu-btn");
+    const links = document.getElementById("nav-links");
+    if (!btn || !links) return;
+    btn.addEventListener("click", () => links.classList.toggle("open"));
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+}
+
+function initBackToTop() {
+    const btn = document.getElementById("back-to-top");
+    if (!btn) return;
+    window.addEventListener("scroll", () => {
+        btn.classList.toggle("visible", window.scrollY > 420);
+    }, { passive: true });
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
 
 // Project Category Filter Tabs
 function initProjectFilters() {
@@ -95,11 +114,10 @@ async function runTerminalAnimation() {
 
     const lines = [
         { text: "python run_orchestrator.py", delay: 850, type: true, prompt: true },
-        { text: "[INFO] Initializing DarkAIs AI, MLOps & Quant Ecosystem...", delay: 650, type: false, colorClass: "t-blue" },
-        { text: "[ML TABLE] 59 Tools, Career Roadmaps & Scaffolder online...", delay: 450, type: false, colorClass: "t-green" },
+        { text: "[INFO] Initializing DarkAIs AI, Data & Quant Ecosystem...", delay: 650, type: false, colorClass: "t-blue" },
+        { text: "[TRILOGY] 3 Bilingual Books (1,158p) & 17 Colab Notebooks live...", delay: 450, type: false, colorClass: "t-green" },
         { text: "[ACADEMIES] AI, Data Science & Algo Trading (36 Modules) ready...", delay: 450, type: false, colorClass: "t-yellow" },
-        { text: "[MLOPS] DuckDB, TreeSHAP XAI, Drift Monitor & FastAPI primed...", delay: 400, type: false },
-        { text: "[QUANT] Solana MEV & Pine Script v5 engines active...", delay: 350, type: false },
+        { text: "[QUANT] Gold Terminal, ATHEX AI, FX Scalper & Pine v5 active...", delay: 400, type: false },
         { text: "[SUCCESS] All systems operational. Ready.", delay: 450, type: false, colorClass: "t-green" }
     ];
 
@@ -137,7 +155,7 @@ async function loadGitHubStats() {
 
     if (!reposEl && !followersEl && !starsEl && !feedEl) return;
 
-    const fallbackStats = { repos: "46", followers: "20", stars: "38" };
+    const fallbackStats = { repos: "77", followers: "25", stars: "50" };
     const fallbackActivity = [
         { repo: "algo-trading-academy", desc: "Deploy Grand Finale: Solana Sniper, Journal & Confluence", time: "Just now" },
         { repo: "solana-sniper-bot", desc: "Release update: Jito MEV and Anti-Rug filter optimization", time: "1h ago" },
