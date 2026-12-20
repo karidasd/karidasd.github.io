@@ -87,6 +87,7 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#books" style="color:#14B8A6; font-weight:700;"><i class="fas fa-book-open"></i> Books</a></li>
+                <li><a href="#ai-radar" style="color:#F43F5E; font-weight:700;"><i class="fas fa-satellite-dish"></i> AI News</a></li>
                 <li><a href="trilogy-roadmap.html" style="color:#38BDF8; font-weight:700;"><i class="fas fa-route"></i> Roadmap</a></li>
                 <li><a href="#academies" style="color:#00F0FF; font-weight:600;"><i class="fas fa-graduation-cap"></i> Academies</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -298,6 +299,37 @@
                     </div>
                 </div>
 
+            </div>
+        </section>
+
+        <!-- LIVE TODAY IN AI RADAR SECTION -->
+        <section id="ai-radar" class="projects section">
+            <div class="radar-header-row">
+                <div>
+                    <h2 class="section-title" style="margin-bottom:14px;">Today in <span>AI (Live Radar)</span></h2>
+                    <p style="color:#94A3B8; font-size:0.95rem; max-width:680px;">
+                        Real-time AI breakthroughs, arXiv research papers &amp; engineering builds pulled live from <strong>Hacker News AI</strong>, <strong>Hugging Face Daily Papers</strong> &amp; <strong>Dev.to</strong>.
+                    </p>
+                </div>
+                <div class="radar-meta">
+                    <span class="live-indicator live"><span class="dot-blink green"></span> LIVE FEED</span>
+                    <span id="ai-radar-updated" style="font-family:var(--font-mono); font-size:0.78rem; color:#94A3B8;">Updating...</span>
+                    <button id="ai-radar-refresh" class="star-cta-btn" style="border-color:#14B8A6; color:#5EEAD4; cursor:pointer; background:transparent;"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+
+            <div class="project-filters" id="ai-radar-filters" style="margin-top:22px;">
+                <button class="filter-btn active" data-radar="all">🔥 All Live</button>
+                <button class="filter-btn" data-radar="hn">⚡ Hacker News AI</button>
+                <button class="filter-btn" data-radar="hf">📄 arXiv / HF Papers</button>
+                <button class="filter-btn" data-radar="devto">🛠️ Dev.to AI Builds</button>
+            </div>
+
+            <div class="ai-radar-grid" id="ai-radar-grid">
+                <div class="glass-card radar-loading">
+                    <i class="fas fa-satellite-dish fa-spin" style="color:#5EEAD4; font-size:1.5rem; margin-bottom:10px;"></i>
+                    <p>Scanning live AI feeds &amp; daily arXiv papers...</p>
+                </div>
             </div>
         </section>
 

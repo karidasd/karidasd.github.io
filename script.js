@@ -50,6 +50,7 @@ document.addEventListener("DOMContentLoaded", function() {
     initProjectFilters();
     initMobileMenu();
     initBackToTop();
+    initAiNewsRadar();
 });
 
 function initMobileMenu() {
@@ -238,4 +239,172 @@ function formatGitHubTime(isoString) {
     if (diffMins < 60) return `${diffMins}m ago`;
     if (diffHours < 24) return `${diffHours}h ago`;
     return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+
+// =========================================
+// LIVE TODAY IN AI RADAR (HN AI + HF/arXiv + Dev.to)
+// =========================================
+function initAiNewsRadar() {
+    const grid = document.getElementById("ai-radar-grid");
+    const filtersEl = document.getElementById("ai-radar-filters");
+    const updatedEl = document.getElementById("ai-radar-updated");
+    const refreshBtn = document.getElementById("ai-radar-refresh");
+    if (!grid) return;
+
+    const CACHE_KEY = "darkais_ai_radar_v1";
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+    let allItems = [];
+    let activeFilter = "all";
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function renderItems() {
+        let list = allItems;
+        if (activeFilter !== "all") {
+            list = allItems.filter(it => it.source === activeFilter);
+        } else {
+            // Balanced top 9 mix across all 3 live sources
+            const hn = allItems.filter(i => i.source === "hn").slice(0, 3);
+            const hf = allItems.filter(i => i.source === "hf").slice(0, 3);
+            const dev = allItems.filter(i => i.source === "devto").slice(0, 3);
+            list = [];
+            for (let k = 0; k < 3; k++) {
+                if (hf[k]) list.push(hf[k]);
+                if (hn[k]) list.push(hn[k]);
+                if (dev[k]) list.push(dev[k]);
+            }
+        }
+
+        if (!list.length) {
+            grid.innerHTML = `<div class="glass-card radar-loading"><p>No live items matched this filter right now. Click Refresh to retry.</p></div>`;
+            return;
+        }
+
+        grid.innerHTML = list.slice(0, 9).map(item => `
+            <a class="radar-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                <div>
+                    <div class="radar-card-top">
+                        <span class="radar-src ${item.source}">${escapeHtml(item.badge)}</span>
+                        <span class="radar-stats">${escapeHtml(item.stat)}</span>
+                    </div>
+                    <h3 class="radar-title" style="margin-top:10px;">${escapeHtml(item.title)}</h3>
+                    ${item.summary ? `<p class="radar-summary" style="margin-top:8px;">${escapeHtml(item.summary)}</p>` : ""}
+                </div>
+                <div class="radar-footer">
+                    <span>${escapeHtml(item.time)}</span>
+                    <span>Read <i class="fas fa-external-link-alt"></i></span>
+                </div>
+            </a>
+        `).join("");
+    }
+
+    async function fetchFeeds(force = false) {
+        if (!force) {
+            try {
+                const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+                if (cached && (Date.now() - cached.ts) < CACHE_TTL_MS && Array.isArray(cached.items) && cached.items.length) {
+                    allItems = cached.items;
+                    if (updatedEl) updatedEl.textContent = "Updated " + formatGitHubTime(new Date(cached.ts).toISOString());
+                    renderItems();
+                    return;
+                }
+            } catch (e) {}
+        }
+
+        if (refreshBtn) refreshBtn.innerHTML = `<i class="fas fa-sync-alt fa-spin"></i> Loading...`;
+
+        const [hnRes, hfRes, devRes] = await Promise.allSettled([
+            fetch("https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&numericFilters=points>25&hitsPerPage=8").then(r => r.json()),
+            fetch("https://huggingface.co/api/daily_papers?limit=8").then(r => r.json()),
+            fetch("https://dev.to/api/articles?tag=ai&top=7&per_page=8").then(r => r.json())
+        ]);
+
+        const collected = [];
+
+        if (hfRes.status === "fulfilled" && Array.isArray(hfRes.value)) {
+            hfRes.value.forEach(entry => {
+                const p = entry.paper || entry;
+                if (!p || !p.title) return;
+                collected.push({
+                    source: "hf",
+                    badge: "📄 arXiv / HF Paper",
+                    title: p.title,
+                    summary: p.summary || "",
+                    url: p.id ? `https://huggingface.co/papers/${p.id}` : "https://huggingface.co/papers",
+                    stat: `▲ ${p.upvotes || 0} upvotes`,
+                    time: p.publishedAt ? formatGitHubTime(p.publishedAt) : "Today"
+                });
+            });
+        }
+
+        if (hnRes.status === "fulfilled" && Array.isArray(hnRes.value?.hits)) {
+            hnRes.value.hits.forEach(h => {
+                if (!h.title) return;
+                collected.push({
+                    source: "hn",
+                    badge: "⚡ Hacker News AI",
+                    title: h.title,
+                    summary: h.url ? new URL(h.url).hostname.replace(/^www\./, "") : "news.ycombinator.com",
+                    url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+                    stat: `▲ ${h.points || 0} pts • 💬 ${h.num_comments || 0}`,
+                    time: h.created_at ? formatGitHubTime(h.created_at) : "Live"
+                });
+            });
+        }
+
+        if (devRes.status === "fulfilled" && Array.isArray(devRes.value)) {
+            devRes.value.forEach(a => {
+                if (!a.title || !a.url) return;
+                collected.push({
+                    source: "devto",
+                    badge: "🛠️ Dev.to AI",
+                    title: a.title,
+                    summary: a.description || "",
+                    url: a.url,
+                    stat: `♥ ${a.positive_reactions_count || 0} • ${a.reading_time_minutes || 3} min`,
+                    time: a.published_at ? formatGitHubTime(a.published_at) : "Recent"
+                });
+            });
+        }
+
+        if (collected.length) {
+            allItems = collected;
+            try {
+                sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: allItems }));
+            } catch (e) {}
+            if (updatedEl) {
+                const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                updatedEl.textContent = `Live @ ${nowStr}`;
+            }
+            renderItems();
+        } else {
+            grid.innerHTML = `<div class="glass-card radar-loading"><p>Live feeds are temporarily busy. Please click Refresh in a moment.</p></div>`;
+        }
+
+        if (refreshBtn) refreshBtn.innerHTML = `<i class="fas fa-sync-alt"></i> Refresh`;
+    }
+
+    if (filtersEl) {
+        filtersEl.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                filtersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.getAttribute("data-radar") || "all";
+                renderItems();
+            });
+        });
+    }
+
+    if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => fetchFeeds(true));
+    }
+
+    fetchFeeds(false);
 }
