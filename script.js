@@ -347,11 +347,15 @@ function initAiNewsRadar() {
         if (hnRes.status === "fulfilled" && Array.isArray(hnRes.value?.hits)) {
             hnRes.value.hits.forEach(h => {
                 if (!h.title) return;
+                let host = "news.ycombinator.com";
+                if (h.url) {
+                    try { host = new URL(h.url).hostname.replace(/^www\./, ""); } catch (e) {}
+                }
                 collected.push({
                     source: "hn",
                     badge: "⚡ Hacker News AI",
                     title: h.title,
-                    summary: h.url ? new URL(h.url).hostname.replace(/^www\./, "") : "news.ycombinator.com",
+                    summary: host,
                     url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
                     stat: `▲ ${h.points || 0} pts • 💬 ${h.num_comments || 0}`,
                     time: h.created_at ? formatGitHubTime(h.created_at) : "Live"
